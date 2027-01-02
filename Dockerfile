@@ -3,12 +3,12 @@
 # Mattermost version (numeric, no leading v). Global ARG so the runtime FROM tag
 # resolves; re-declared in the build stage for RUN. Bumped by Renovate.
 # renovate: datasource=github-releases depName=mattermost/mattermost extractVersion=^v(?<version>.*)$
-ARG MM_VERSION=12.1.1
+ARG MM_VERSION=12.2.1
 
 # ---- build stage ----
-# Go minor must match Mattermost's go.mod (v11.9.0 => 1.26); the patch version is
+# Go minor must match Mattermost's go.mod (v12.2.1 => 1.27); the patch version is
 # read from go.mod at build time (see go.work below), the minor is pinned here.
-FROM golang:1.26-alpine AS build
+FROM golang:1.27-alpine AS build
 RUN apk add --no-cache git make bash build-base
 ARG MM_VERSION
 
